@@ -142,8 +142,13 @@ const label = path.basename(path.dirname(FILE)) + '/' + path.basename(FILE);
   ok(d.daily().best === sc, '今日最高分记上了', { best: d.daily().best, sc });
   const rec = JSON.parse(env.store.get('jf_daily_v1') || 'null');
   ok(rec && rec.d === today && rec.b === sc, '每日成绩写进了 localStorage', rec);
-  ok(d.best() === 50, '普通模式最高分没被每日成绩带跑', d.best());
-  ok(env.store.get('jf_best_easy') === '50', 'jf_best_easy 仍是 50', env.store.get('jf_best_easy'));
+  // 今日的难度按日期和的奇偶轮换，所以「普通模式最高分」要看今天落在哪一档，
+  // 不能写死 50 —— 写死的话每到奇数日这条就会假红。
+  const easyDay = d.daily().mode === 'easy';
+  const expBest = easyDay ? 50 : 7;
+  const key = easyDay ? 'jf_best_easy' : 'jf_best_hard';
+  ok(d.best() === expBest, '普通模式最高分没被每日成绩带跑', { got: d.best(), want: expBest, mode: d.daily().mode });
+  ok(env.store.get(key) === String(expBest), key + ' 仍是 ' + expBest, env.store.get(key));
   ok(d.stats().dailyRuns === 1, '每日挑战次数 +1', d.stats());
 }
 

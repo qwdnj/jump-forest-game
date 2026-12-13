@@ -3,84 +3,191 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#14251c">
+<meta name="theme-color" content="#0e2019">
+<meta name="color-scheme" content="dark">
 <title>小游戏合集</title>
 <style>
   :root{
-    --bg0:#0f1f18; --bg1:#16302a; --fg:#f3f7f2; --dim:rgba(243,247,242,.62);
+    --bg:#0e2019; --fg:#f2f7f3; --dim:rgba(242,247,243,.58);
+    --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.045);
+    --acc:#7ee9a8; --acc2:#4fd07f; --warm:#ffd479;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  /* 别再给 body 写 height:100%：那样 body 就是「定高」的 flex 容器，
-     两张卡片作为列方向的 flex item 会被 flex-shrink 压扁，
-     再撞上 .card 的 overflow:hidden，菜单最下面的「开始玩」直接被裁掉；
-     页面又刚好不溢出，于是怎么上滑都滚不动。
-     现在 body 只给 min-height，内容多高它就多高，滚动交还给文档。 */
-  html{height:100%}
+  html{-webkit-text-size-adjust:100%}
   body{
+    min-height:100dvh;
     background:
-      radial-gradient(120% 70% at 50% -10%, #1d4437 0%, transparent 60%),
-      radial-gradient(90% 60% at 100% 100%, #123243 0%, transparent 55%),
-      linear-gradient(180deg, var(--bg0), var(--bg1));
+      radial-gradient(120% 62% at 50% -12%, #1e4739 0%, transparent 62%),
+      radial-gradient(90% 52% at 104% 104%, #12303f 0%, transparent 58%),
+      linear-gradient(180deg,#0e2019,#132a24 60%,#0f2119);
     color:var(--fg);
     font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
-    min-height:100%;
-    min-height:100dvh;
-    display:flex; justify-content:center;
-    padding:calc(22px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+    display:flex;justify-content:center;
+    padding:calc(18px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));
     -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
   }
-  /* flex:0 0 auto + 子项 flex:none：内容说了算，不许被压扁 */
-  main{flex:0 0 auto;width:100%;max-width:460px;display:flex;flex-direction:column;gap:14px}
+  main{width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
 
-  header{flex:none;padding:6px 4px 10px}
-  h1{font-size:25px;letter-spacing:.5px;font-weight:800}
-  h1 span{color:#7ee9a8}
-  .sub{margin-top:6px;font-size:13px;color:var(--dim);line-height:1.5}
+  /* ---------- 头部 ---------- */
+  header{display:flex;align-items:center;gap:11px;padding:2px 2px 8px}
+  .mark{
+    width:42px;height:42px;flex:none;border-radius:13px;
+    background:linear-gradient(160deg,#2f8f60,#14664a 62%,#0d4b39);
+    box-shadow:0 7px 18px rgba(10,60,42,.5),inset 0 1px 0 rgba(255,255,255,.18);
+    display:grid;place-items:center;
+  }
+  .mark svg{width:20px;height:20px}
+  .titles{min-width:0}
+  h1{font-size:20px;font-weight:800;letter-spacing:.3px;line-height:1.2}
+  h1 em{font-style:normal;color:var(--acc)}
+  .meta{margin-top:3px;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dim)}
+  .chip{
+    padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:700;
+    color:#bfe9cf;background:rgba(126,233,168,.13);border:1px solid rgba(126,233,168,.26);
+  }
 
+  /* ---------- 分区标签 ---------- */
+  .label{
+    display:flex;align-items:center;gap:8px;
+    margin:6px 2px 0;font-size:11px;font-weight:700;letter-spacing:1.2px;
+    color:rgba(190,220,203,.7);text-transform:uppercase;
+  }
+  .label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+  /* ---------- 游戏卡片 ---------- */
   .card{
-    flex:none;
-    display:block;text-decoration:none;color:inherit;
-    border-radius:20px;overflow:hidden;position:relative;
-    background:rgba(255,255,255,.045);
-    border:1px solid rgba(255,255,255,.09);
-    box-shadow:0 10px 26px rgba(0,0,0,.28);
-    transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    display:block;text-decoration:none;color:inherit;position:relative;
+    border-radius:20px;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);
+    box-shadow:0 10px 24px rgba(0,0,0,.24);
+    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
   }
-  .card:active{transform:scale(.985)}
-  @media (hover:hover){ .card:hover{transform:translateY(-2px);border-color:rgba(126,233,168,.4);box-shadow:0 16px 34px rgba(0,0,0,.36)} }
+  .card:active{transform:scale(.985);border-color:rgba(126,233,168,.3)}
+  @media (hover:hover){.card:hover{transform:translateY(-2px);border-color:rgba(126,233,168,.38);box-shadow:0 16px 32px rgba(0,0,0,.34)}}
 
-  .thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;display:block}
+  .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#16302a}
   .thumb svg{width:100%;height:100%;display:block}
+  .thumb::after{          /* 底部压暗，让角标和标题都压得住 */
+    content:"";position:absolute;inset:auto 0 0 0;height:56%;
+    background:linear-gradient(180deg,transparent,rgba(8,20,15,.72));
+    pointer-events:none;
+  }
   .badge{
-    position:absolute;left:12px;top:12px;
-    font-size:11px;font-weight:700;letter-spacing:.4px;
+    position:absolute;left:11px;top:11px;z-index:2;
+    font-size:10.5px;font-weight:800;letter-spacing:.5px;
     padding:4px 9px;border-radius:999px;
-    background:rgba(8,22,16,.5);color:#eaf7ee;backdrop-filter:blur(6px);
+    background:rgba(8,22,16,.55);color:#eaf7ee;
+    border:1px solid rgba(255,255,255,.16);
   }
-  .info{padding:13px 15px 15px}
-  .info h2{font-size:17px;font-weight:800;display:flex;align-items:center;gap:7px}
-  .info p{margin-top:6px;font-size:12.5px;line-height:1.6;color:var(--dim)}
+  .best{
+    position:absolute;right:11px;bottom:10px;z-index:2;
+    display:flex;align-items:baseline;gap:3px;
+    padding:4px 10px;border-radius:999px;
+    background:rgba(8,22,16,.62);border:1px solid rgba(255,255,255,.14);
+    font-size:10.5px;color:rgba(242,247,243,.72);
+  }
+  .best b{font-size:14px;color:#fff;font-variant-numeric:tabular-nums}
+  .best.off{display:none}
+
+  .info{padding:12px 14px 14px;display:flex;align-items:flex-start;gap:10px}
+  .txt{min-width:0;flex:1}
+  .txt h2{font-size:16.5px;font-weight:800;letter-spacing:.2px}
+  .txt p{margin-top:5px;font-size:12px;line-height:1.62;color:var(--dim);
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .go{
-    display:inline-flex;align-items:center;gap:5px;margin-top:11px;
-    font-size:12.5px;font-weight:700;color:#0f1f18;
-    background:linear-gradient(180deg,#8ff0b4,#4fd07f);
-    padding:7px 14px;border-radius:999px;
+    flex:none;align-self:center;
+    width:34px;height:34px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(180deg,#8ff0b4,#45c776);
+    color:#0b1f16;box-shadow:0 5px 14px rgba(79,208,127,.28);
   }
-  footer{flex:none;margin-top:6px;text-align:center;font-size:11.5px;color:rgba(243,247,242,.4);line-height:1.7;padding-bottom:6px}
-  .apk{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:9px 18px;border-radius:999px;
-    font-size:12.5px;font-weight:700;color:#d8f5e4;text-decoration:none;
-    background:rgba(255,255,255,.07);border:1px solid rgba(126,233,168,.35)}
-  .apk:active{background:rgba(126,233,168,.16)}
+  .go svg{width:15px;height:15px}
+
+  /* ---------- 工具 ---------- */
+  .tools{
+    border-radius:18px;border:1px solid var(--line);
+    background:rgba(255,255,255,.032);overflow:hidden;
+  }
+  .row{
+    display:flex;align-items:center;gap:11px;width:100%;
+    padding:13px 14px;border:0;background:none;color:inherit;
+    font:inherit;font-size:13.5px;text-align:left;cursor:pointer;
+  }
+  .row+.row{border-top:1px solid rgba(255,255,255,.06)}
+  .row:active{background:rgba(255,255,255,.05)}
+  .row .ic{
+    width:28px;height:28px;flex:none;border-radius:9px;display:grid;place-items:center;
+    background:rgba(126,233,168,.11);color:var(--acc);
+  }
+  .row .ic svg{width:15px;height:15px}
+  .row .rt{flex:1;min-width:0}
+  .row .rt small{display:block;margin-top:2px;font-size:11px;color:var(--dim)}
+  .row .chev{color:rgba(242,247,243,.3);font-size:15px;transition:transform .18s ease}
+  .row[aria-expanded="true"] .chev{transform:rotate(90deg)}
+
+  .panel{
+    display:none;padding:0 14px 14px;
+    border-top:1px solid rgba(255,255,255,.06);
+  }
+  .panel.on{display:block}
+  .panel p{margin:11px 0 9px;font-size:11.5px;line-height:1.7;color:var(--dim)}
+  .panel p b{color:#cfe9d8;font-weight:700}
+  textarea{
+    width:100%;min-height:92px;resize:vertical;
+    padding:10px;border-radius:11px;
+    border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.26);
+    color:#dcefe2;font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;
+    -webkit-user-select:text;user-select:text;
+  }
+  textarea::placeholder{color:rgba(220,239,226,.32)}
+  .btns{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .btn{
+    flex:1;min-width:96px;padding:10px 12px;border-radius:11px;border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.07);color:#e8f5ec;font:inherit;font-size:12.5px;font-weight:700;
+  }
+  .btn:active{background:rgba(255,255,255,.14)}
+  .btn.pri{background:linear-gradient(180deg,#8ff0b4,#48c97a);color:#0b1f16;border-color:transparent}
+  .btn.dan{color:#ffb3ac;border-color:rgba(255,120,105,.32);background:rgba(255,110,95,.1)}
+  .hint{margin-top:8px;font-size:11px;line-height:1.6;color:rgba(255,212,121,.85);min-height:0}
+  .hint:empty{display:none}
+
+  footer{margin-top:4px;padding:2px 2px 6px;text-align:center;font-size:11px;line-height:1.75;color:rgba(242,247,243,.36)}
+  .dl{
+    display:none;margin:10px auto 0;padding:8px 15px;border-radius:999px;
+    border:1px solid rgba(126,233,168,.34);background:rgba(126,233,168,.08);
+    color:#d6f6e2;font-size:12px;font-weight:700;text-decoration:none;
+    width:max-content;max-width:100%;
+  }
+  .dl.on{display:block}
+  .dl:active{background:rgba(126,233,168,.18)}
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:600;
+    background:rgba(20,48,38,.96);color:#d9f3e4;border:1px solid rgba(126,233,168,.3);
+    box-shadow:0 8px 22px rgba(0,0,0,.4);
+    transition:opacity .22s ease,transform .22s ease;z-index:9;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>小游戏<span>合集</span></h1>
-    <p class="sub">挑一个开始，手机浏览器直接玩 · 不用装东西</p>
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M7.5 4.6 19 12 7.5 19.4V4.6Z" fill="#9df0bd"/><circle cx="5" cy="18.2" r="2.1" fill="#ffd479"/></svg>
+    </div>
+    <div class="titles">
+      <h1>小游戏<em>合集</em></h1>
+      <div class="meta"><span class="chip" id="ver">v1.6.0</span><span>离线可玩 · 记录存本机</span></div>
+    </div>
   </header>
 
-  <a class="card" href="./jump/index.html">
+  <div class="label">游戏</div>
+
+  <a class="card" href="./jump/index.html" data-game="jump">
     <div class="thumb">
       <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
@@ -116,15 +223,18 @@
         <ellipse cx="207" cy="134" rx="11" ry="4" fill="#9ef07a" opacity=".85"/>
       </svg>
       <span class="badge">跳跃 · 休闲</span>
+      <span class="best off" data-best="jump">最高 <b>0</b></span>
     </div>
     <div class="info">
-      <h2>跳一跳 · 森林</h2>
-      <p>按住蓄力、松开起跳。简单模式走抛物线，困难模式取消抛物线、改成贴地直线冲刺；柱子越跳越窄，还有会左右移动的钢柱。每天一套同题挑战、10 个成就，攒分解锁皮肤。</p>
-      <span class="go">开始玩 →</span>
+      <div class="txt">
+        <h2>跳一跳 · 森林</h2>
+        <p>按住蓄力、松开起跳。简单模式走抛物线，困难模式贴地冲刺，柱子越跳越窄。</p>
+      </div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
   </a>
 
-  <a class="card" href="./monkey/index.html">
+  <a class="card" href="./monkey/index.html" data-game="monkey">
     <div class="thumb">
       <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
@@ -166,38 +276,247 @@
         </g>
         <path d="M132 128 q26 -20 48 -4" fill="none" stroke="#e9b93f" stroke-width="3.4" stroke-linecap="round"/>
         <circle cx="132" cy="128" r="3.4" fill="#e9b93f"/>
+        <rect y="150" width="320" height="30" fill="#e9d09b" opacity=".55"/>
       </svg>
       <span class="badge">跑酷 · 冒险</span>
+      <span class="best off" data-best="monkey">最高 <b>0</b></span>
     </div>
     <div class="info">
-      <h2>海滩猴子大冒险</h2>
-      <p>带着猴子在沙滩上一路向前，跳过障碍、收集道具，看看能跑多远。</p>
-      <span class="go">开始玩 →</span>
+      <div class="txt">
+        <h2>海滩猴子大冒险</h2>
+        <p>带着猴子在沙滩上一路向前，跳过障碍、收集金币，看看能跑多远。</p>
+      </div>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
     </div>
   </a>
 
+  <div class="label">工具</div>
+
+  <div class="tools">
+    <button class="row" id="btnBackup" aria-expanded="false" aria-controls="panelBackup">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v11m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round"/></svg></span>
+      <span class="rt">备份 / 恢复存档<small>导出这段文字存起来，换机或重装后贴回来</small></span>
+      <span class="chev">›</span>
+    </button>
+    <div class="panel" id="panelBackup">
+      <p>下面这段是你在两台游戏里的全部记录（最高分、皮肤、金币、设置）。<b>长按全选复制</b>，保存到便签或聊天记录里。</p>
+      <textarea id="dumpBox" readonly spellcheck="false" placeholder="点上面的按钮读取存档"></textarea>
+      <div class="btns">
+        <button class="btn pri" id="btnCopy">全选并复制</button>
+        <button class="btn" id="btnRefresh">重新读取</button>
+      </div>
+      <p style="margin-top:14px">恢复：把备份的文字粘贴到下面，会<b>覆盖</b>当前记录。</p>
+      <textarea id="pasteBox" spellcheck="false" placeholder="粘贴备份文字"></textarea>
+      <div class="btns">
+        <button class="btn" id="btnRestore">恢复这份存档</button>
+      </div>
+      <div class="hint" id="hintBackup"></div>
+    </div>
+
+    <button class="row" id="btnClear" aria-expanded="false" aria-controls="panelClear">
+      <span class="ic" style="background:rgba(255,120,105,.12);color:#ff8d80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="rt">清空本地记录<small>最高分、皮肤、金币会一起清掉</small></span>
+      <span class="chev">›</span>
+    </button>
+    <div class="panel" id="panelClear">
+      <p>清掉以后没法找回，<b>建议先复制一份备份</b>。</p>
+      <div class="btns"><button class="btn dan" id="btnClearDo">确认清空</button></div>
+      <div class="hint" id="hintClear"></div>
+    </div>
+  </div>
+
   <footer>
-    两个都是单文件网页游戏 · 分数和记录存在本机浏览器里<br>返回到这里按浏览器返回键就行<br>
-    <a class="apk" href="https://github.com/qwdnj/jump-forest-game/releases/latest">⬇ 下载 APK 安装包</a>
+    <span id="footTip">两个都是单文件网页游戏，断网也能玩<br>按手机返回键回到这个页面</span>
+    <a class="dl" id="dl" href="https://github.com/qwdnj/jump-forest-game/releases/latest">⬇ 下载安卓安装包（离线玩）</a>
   </footer>
 </main>
+
+<div class="toast" id="toast"></div>
+
 <script>
-/* 装进 APK 里跑的是 file:///android_asset/…，这时候：
-   1. 「下载 APK」按钮没意义 —— 已经装上了；
-   2. 回去靠的是手机返回键，不是浏览器返回键。
-   网页版（GitHub Pages）保持原样。 */
 (function () {
-  if (location.protocol !== 'file:') return;
-  // 从游戏退回选单时，把外壳（APK）的横屏还回去，别让菜单横着
-  if (window.GameShell && typeof window.GameShell.setGameMode === 'function') {
-    try { window.GameShell.setGameMode(false); } catch (e) {}
+  'use strict';
+  var KEYS = { jump: ['jf_', 'jumpForest'], monkey: ['beachMonkey'] };
+  var PREFIXES = ['jf_', 'jumpForest', 'beachMonkey'];
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 小工具 ---------- */
+  var toastTimer;
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('on'); }, 1800);
   }
-  var btn = document.querySelector('.apk');
-  if (btn) btn.style.display = 'none';
-  var foot = document.querySelector('footer');
-  if (foot) {
-    foot.innerHTML = '两个都是单文件网页游戏 · 分数和记录存在这台手机上<br>按手机返回键回到这里';
+  function num(v, def) { var n = parseInt(v, 10); return isFinite(n) ? n : (def || 0); }
+  function readAll() {
+    var out = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k) continue;
+        for (var p = 0; p < PREFIXES.length; p++) {
+          if (k.indexOf(PREFIXES[p]) === 0) { out[k] = localStorage.getItem(k); break; }
+        }
+      }
+    } catch (e) {}
+    return out;
   }
+
+  /* ---------- 最高分 ---------- */
+  function paintBest() {
+    var jumpBest = 0;
+    try {
+      jumpBest = Math.max(
+        num(localStorage.getItem('jf_best_easy')),
+        num(localStorage.getItem('jf_best_hard')),
+        num(localStorage.getItem('jf_best'))
+      );
+    } catch (e) {}
+
+    var monkeyBest = 0;
+    try {
+      var raw = localStorage.getItem('beachMonkeyLeaderboardV1');
+      var list = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(list)) {
+        for (var i = 0; i < list.length; i++) {
+          var s = num(list[i] && list[i].score, 0);
+          if (s > monkeyBest) monkeyBest = s;
+        }
+      }
+    } catch (e) {}
+
+    [['jump', jumpBest], ['monkey', monkeyBest]].forEach(function (pair) {
+      var el = document.querySelector('[data-best="' + pair[0] + '"]');
+      if (!el) return;
+      if (pair[1] > 0) {
+        el.querySelector('b').textContent = pair[1];
+        el.classList.remove('off');
+      } else {
+        el.classList.add('off');
+      }
+    });
+  }
+
+  /* ---------- 折叠面板 ---------- */
+  function bindToggle(btnId, panelId) {
+    var btn = $(btnId), panel = $(panelId);
+    btn.addEventListener('click', function () {
+      var open = panel.classList.toggle('on');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open && panelId === 'panelBackup') refreshDump();
+    });
+  }
+
+  function refreshDump() {
+    var data = readAll();
+    var payload = { app: 'dsh-gamebox', v: 1, at: new Date().toISOString().slice(0, 10), data: data };
+    var n = Object.keys(data).length;
+    $('dumpBox').value = n ? JSON.stringify(payload) : '';
+    $('dumpBox').placeholder = n ? '' : '还没有记录 —— 先玩一局再回来';
+  }
+
+  function hint(id, msg) { $(id).textContent = msg || ''; }
+
+  /* ---------- 备份 / 恢复 / 清空 ---------- */
+  bindToggle('btnBackup', 'panelBackup');
+  bindToggle('btnClear', 'panelClear');
+
+  $('btnCopy').addEventListener('click', function () {
+    var box = $('dumpBox');
+    if (!box.value) { refreshDump(); }
+    if (!box.value) { hint('hintBackup', '现在还没有可备份的记录。'); return; }
+    box.focus();
+    box.select();
+    box.setSelectionRange(0, box.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    if (ok) {
+      hint('hintBackup', '已复制到剪贴板，去便签里粘贴保存吧。');
+      toast('已复制');
+    } else {
+      hint('hintBackup', '自动复制被拦住了，请长按上面的文字手动全选复制。');
+    }
+  });
+
+  $('btnRefresh').addEventListener('click', function () {
+    refreshDump();
+    hint('hintBackup', '');
+    toast('已重新读取');
+  });
+
+  $('btnRestore').addEventListener('click', function () {
+    var text = $('pasteBox').value.trim();
+    if (!text) { hint('hintBackup', '先把备份文字粘进来。'); return; }
+    var obj;
+    try { obj = JSON.parse(text); } catch (e) { hint('hintBackup', '这段文字不是有效的备份，检查有没有少复制到。'); return; }
+    var data = (obj && obj.data) ? obj.data : obj;
+    if (!data || typeof data !== 'object') { hint('hintBackup', '备份里没有找到存档内容。'); return; }
+    var n = 0;
+    try {
+      Object.keys(data).forEach(function (k) {
+        if (typeof data[k] !== 'string') return;
+        var keep = PREFIXES.some(function (p) { return k.indexOf(p) === 0; });
+        if (!keep) return;
+        localStorage.setItem(k, data[k]);
+        n++;
+      });
+    } catch (e) {
+      hint('hintBackup', '写入失败，可能是本机存储被禁用了。');
+      return;
+    }
+    paintBest();
+    refreshDump();
+    $('pasteBox').value = '';
+    hint('hintBackup', '已恢复 ' + n + ' 项记录，进游戏就能看到。');
+    toast('存档已恢复');
+  });
+
+  $('btnClearDo').addEventListener('click', function () {
+    var btn = this;
+    if (btn.dataset.armed !== '1') {
+      btn.dataset.armed = '1';
+      btn.textContent = '再点一次，确认清空';
+      hint('hintClear', '这一步不可撤销。');
+      return;
+    }
+    var removed = 0;
+    try {
+      Object.keys(readAll()).forEach(function (k) { localStorage.removeItem(k); removed++; });
+    } catch (e) {}
+    hint('hintClear', removed ? '已清空 ' + removed + ' 项记录。' : '本来就没有记录。');
+    btn.dataset.armed = '0';
+    btn.textContent = '确认清空';
+    paintBest();
+    refreshDump();
+    toast('已清空');
+  });
+
+  /* ---------- 进入游戏前：把外壳的横屏还原成竖屏 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.card'), function (card) {
+    card.addEventListener('click', function () {
+      if (window.GameShell && typeof window.GameShell.setGameMode === 'function') {
+        try { window.GameShell.setGameMode(false); } catch (e) {}
+      }
+    });
+  });
+
+  /* ---------- 从游戏返回时刷新成绩 ---------- */
+  window.addEventListener('pageshow', function (e) { if (e.persisted) paintBest(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) paintBest(); });
+
+  /* 装进 APK 里跑的是 file:///android_asset/…：
+     那时候不用下载按钮，回去靠手机返回键。网页版反过来。 */
+  if (location.protocol !== 'file:') {
+    $('dl').classList.add('on');
+    $('footTip').innerHTML = '网页版 · 记录存在这个浏览器里<br>装成 APK 可以离线玩、横屏、全屏';
+  }
+
+  var verEl = $('ver');
+  if (verEl && window.__APP_VERSION__) verEl.textContent = window.__APP_VERSION__;
+
+  paintBest();
 })();
 </script>
 </body>
